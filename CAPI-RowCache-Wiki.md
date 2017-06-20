@@ -37,7 +37,7 @@ This uses 350 GB starting from 33554432 (= 128 GB) in `/dev/sg0` and `/dev/sg1` 
 
 ## Performance tips
 
-For better load balancing, you should use the same sizes in the device files that do not share the flash address space, unless other restrictions prevent it. In the examples in the previous section, the fourth example evenly splits 700 GB between the two flash address spaces (350 GB + 350 GB), which is good, while the second example does not (400 GB + 300 GB), which is bad.
+For better load balancing, you should use the same sizes in the device files that do not share a flash address space, unless other restrictions prevent it. In the examples in the previous section, the fourth example evenly splits 700 GB between the two flash address spaces (350 GB + 350 GB), which is good, while the second example does not (400 GB + 300 GB), which is bad.
 
 # CAPI-RowCache restrictions
 
