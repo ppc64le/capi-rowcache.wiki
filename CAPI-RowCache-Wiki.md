@@ -11,3 +11,34 @@ No matter how many CAPI-Flash cards you have and no matter how you want to use t
 ```
 -Dcom.ibm.capiflash.cassandra.cache.devices=<DEVICE>:<OFFSET>:<SIZE>[:<DEVICE>:...][,<DEVICE>:<OFFSET>:<SIZE>[:<DEVICE>:...],...]
 ```
+
+`<DEVICE>` is a device file name for CAPI-Flash, such as `/dev/sg0`. `<OFFSET>` is the start address (in 4-KB blocks) of CAPI-RowCache in the device file. `<SIZE>` is the size in Giga bytes to be used for CAPI-RowCache in the device file. Make sure that `<OFFSET>` plus `<SIZE>` (more precisely, `<OFFSET>` * 4 * 1024 + `<SIZE>` * 1024 * 1024 * 1024) does not exceed the size of the device file. The device files concatenated by `:` share the same flash address space. CAPI-RowCache will distribute requests among the device files in a round-robin manner for better throughput. The device files separated by `,` do not share the same address space. CAPI-RowCache will split the cache across the device files, based on their specified sizes, and will distribute requests by a hash function.
+
+## Examples
+```
+-Dcom.ibm.capiflash.cassandra.cache.devices=/dev/sg0:0:512
+```
+This uses the first 512 GB in `/dev/sg0`.
+
+```
+-Dcom.ibm.capiflash.cassandra.cache.devices=/dev/sg0:0:400,/dev/sg1:8388608:300
+```
+This uses the first 400 GB in `/dev/sg0` and 300 GB starting from 8388608 (= 32 GB) in `/dev/sg1`. This assumes that `/dev/sg0` and `/dev/sg1` point to two different flash address spaces.
+
+```
+-Dcom.ibm.capiflash.cassandra.cache.devices=/dev/sg6:0:750:/dev/sg7
+```
+This uses the first 750 GB in `/dev/sg6` and `/dev/sg7`, sharing the same flash address space.
+
+```
+-Dcom.ibm.capiflash.cassandra.cache.devices=/dev/sg0:33554432:350:/dev/sg1,/dev/sg6:0:350:/dev/sg7
+```
+This uses 350 GB starting from 33554432 (= 128 GB) in `/dev/sg0` and `/dev/sg1` and the first 350 GB in `/dev/sg6` and `/dev/sg7`.
+
+## Performance tips
+
+For better load balancing, you should use the same sizes in the device files that do not share the flash address space, unless other restrictions prevent it. In the examples in the previous section, the fourth example evenly splits 700 GB between the two device files (350 GB + 350 GB), which is good, while the second example does not (400 GB + 300 GB), which is bad.
+
+# CAPI-RowCache restrictions
+
+CAPI-RowCache currently does not support caching of rows of 4 KB or larger each.
