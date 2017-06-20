@@ -1,6 +1,6 @@
 # Overview
 
-This wiki provides detailed explanations about CAPI-RowCache.
+This wiki provides detailed information about CAPI-RowCache.
 
 # Specifying the CAPI-RowCache property
 
