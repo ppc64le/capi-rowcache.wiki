@@ -41,4 +41,4 @@ For better load balancing, you should use the same sizes in the device files tha
 
 # CAPI-RowCache restrictions
 
-CAPI-RowCache currently does not support caching of rows of 4 KB or larger each.
+CAPI-RowCache currently does not cache rows whose size is 4 KB or larger each.
