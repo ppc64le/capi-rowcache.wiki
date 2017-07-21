@@ -1,4 +1,4 @@
-This page shows the performance results of CAPI-RowCache. We ran read-100% and read-80%/update-20% workloads in the [Yahoo! Cloud Serving Benchmark](https://github.com/brianfrankcooper/YCSB). The data set was stored in a NVMe flash card and was 200-GB large.  The machine had 64-GB main memory, and Cassandra's original RowCache did not help because it could not cache the entire data set.  We used 820 GB in a CAPI Flash card for CAPI-RowCache.
+This page shows the performance results of CAPI-RowCache. We ran read-100% and read-80%/update-20% workloads in the [Yahoo! Cloud Serving Benchmark](https://github.com/brianfrankcooper/YCSB). The data set was stored in a NVMe flash card and was 200-GB large.  The machine had 64-GB main memory, so Cassandra's original RowCache did not help because it could not cache the entire data set.  We used 820 GB in a CAPI Flash card for CAPI-RowCache.
 
 This figure shows the results of read 100%.  CAPI-RowCache was 84% faster than the original Cassandra.
 ![CAPI-RowCache YCSB results of read 100%](https://ibm.box.com/shared/static/pcdiyvppkagz31qx2ajsux26u3d4bpzo.png)
